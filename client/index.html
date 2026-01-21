@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-center mb-8">Bank Management System</h1>
+
+        <!-- Form -->
+        <div class="bg-gray-900 border border-white p-6 mb-8">
+            <h2 id="form-title" class="text-xl font-bold mb-4">Add New Account</h2>
+            <input type="hidden" id="account-id">
+
+            <label class="block mb-1">Name:</label>
+            <input type="text" id="name" placeholder="Enter name"
+                class="w-full p-2 mb-3 bg-gray-800 border border-white text-white">
+
+            <label class="block mb-1">Account Number:</label>
+            <input type="text" id="accountNumber" placeholder="Enter account number"
+                class="w-full p-2 mb-3 bg-gray-800 border border-white text-white">
+
+            <label class="block mb-1">Balance:</label>
+            <input type="number" id="balance" placeholder="Enter balance"
+                class="w-full p-2 mb-3 bg-gray-800 border border-white text-white">
+
+            <label class="block mb-1">Account Type:</label>
+            <select id="accountType" class="w-full p-2 mb-4 bg-gray-800 border border-white text-white">
+                <option value="Savings">Savings</option>
+                <option value="Current">Current</option>
+            </select>
+
+            <button onclick="saveAccount()" class="bg-white text-black px-4 py-2 hover:bg-gray-300">Save
+                Account</button>
+            <button id="cancel-btn" onclick="cancelEdit()"
+                class="bg-gray-700 text-white px-4 py-2 border border-white hover:bg-gray-600 hidden">Cancel</button>
+        </div>
+
+        <!-- Table -->
+        <h2 class="text-xl font-bold mb-4">All Accounts</h2>
+        <table class="w-full border border-white">
+            <thead>
+                <tr class="bg-gray-800">
+                    <th class="border border-white p-3 text-left">Name</th>
+                    <th class="border border-white p-3 text-left">Account Number</th>
+                    <th class="border border-white p-3 text-left">Balance</th>
+                    <th class="border border-white p-3 text-left">Type</th>
+                    <th class="border border-white p-3 text-left">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="accounts-table">
+                <!-- Accounts will be loaded here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
